@@ -1,0 +1,3 @@
+# Private family app: please don't index.
+User-agent: *
+Disallow: /

@@ -1,0 +1,34 @@
+{
+  "photos": [
+    {
+      "id": "sample-garden",
+      "title": "Sample garden",
+      "caption": "",
+      "file": "sample-garden.jpg?v=0c5994a4",
+      "thumb": "thumbs/sample-garden.jpg?v=0c5994a4",
+      "width": 1600,
+      "height": 1200,
+      "source": "sample-garden.jpg"
+    },
+    {
+      "id": "sample-quilt",
+      "title": "Sample quilt",
+      "caption": "",
+      "file": "sample-quilt.jpg?v=583ef852",
+      "thumb": "thumbs/sample-quilt.jpg?v=583ef852",
+      "width": 1600,
+      "height": 1600,
+      "source": "sample-quilt.jpg"
+    },
+    {
+      "id": "sample-seaside",
+      "title": "Sample seaside",
+      "caption": "",
+      "file": "sample-seaside.jpg?v=b6fa40b7",
+      "thumb": "thumbs/sample-seaside.jpg?v=b6fa40b7",
+      "width": 1200,
+      "height": 1600,
+      "source": "sample-seaside.jpg"
+    }
+  ]
+}

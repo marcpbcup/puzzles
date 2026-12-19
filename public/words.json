@@ -1,0 +1,44 @@
+{
+  "_help": "Starter words. Each has a word, an optional tag (a group name) and an optional clue (used by the crossword). Replace the 'Family' examples with real names. When you change this file, raise 'version' by 1 so devices that already have the app pick up the new words.",
+  "version": 1,
+  "words": [
+    { "word": "Emma", "tag": "Family", "clue": "Granddaughter who loves horses" },
+    { "word": "Liam", "tag": "Family", "clue": "Grandson, the soccer player" },
+    { "word": "Sophie", "tag": "Family", "clue": "Youngest grandchild" },
+    { "word": "Noah", "tag": "Family", "clue": "Grandson who plays piano" },
+    { "word": "Grandpa", "tag": "Family", "clue": "He makes the best pancakes" },
+
+    { "word": "Biscuit", "tag": "Pets", "clue": "The golden retriever" },
+    { "word": "Whiskers", "tag": "Pets", "clue": "The tabby cat" },
+    { "word": "Goldie", "tag": "Pets", "clue": "The goldfish" },
+
+    { "word": "Lake House", "tag": "Places", "clue": "Where we spend July" },
+    { "word": "Florida", "tag": "Places", "clue": "Winter getaway state" },
+    { "word": "Church", "tag": "Places", "clue": "Sunday morning stop" },
+    { "word": "Beach", "tag": "Places", "clue": "Sand and waves" },
+
+    { "word": "Roses", "tag": "Garden", "clue": "Red flowers with thorns" },
+    { "word": "Tulip", "tag": "Garden", "clue": "Spring bulb from Holland" },
+    { "word": "Daisy", "tag": "Garden", "clue": "White petals, yellow middle" },
+    { "word": "Tomato", "tag": "Garden", "clue": "Red fruit for salads" },
+    { "word": "Basil", "tag": "Garden", "clue": "Herb for pesto" },
+    { "word": "Robin", "tag": "Garden", "clue": "Red-breasted bird" },
+    { "word": "Sunflower", "tag": "Garden", "clue": "Tall yellow flower" },
+    { "word": "Watering Can", "tag": "Garden", "clue": "Garden tool with a spout" },
+
+    { "word": "Cookies", "tag": "Kitchen", "clue": "Baked treats for the jar" },
+    { "word": "Apple Pie", "tag": "Kitchen", "clue": "Classic dessert with a lattice top" },
+    { "word": "Teapot", "tag": "Kitchen", "clue": "It whistles or pours" },
+    { "word": "Recipe", "tag": "Kitchen", "clue": "Instructions on an index card" },
+    { "word": "Oven", "tag": "Kitchen", "clue": "Where the roast goes" },
+    { "word": "Cinnamon", "tag": "Kitchen", "clue": "Spice for buns" },
+
+    { "word": "Snowman", "tag": "Holidays", "clue": "Built with a carrot nose" },
+    { "word": "Candle", "tag": "Holidays", "clue": "Light on the table" },
+    { "word": "Presents", "tag": "Holidays", "clue": "Wrapped gifts" },
+    { "word": "Carols", "tag": "Holidays", "clue": "Songs sung door to door" },
+    { "word": "Wreath", "tag": "Holidays", "clue": "Ring of evergreen on the door" },
+    { "word": "Reindeer", "tag": "Holidays", "clue": "They pull the sleigh" },
+    { "word": "Stocking", "tag": "Holidays", "clue": "Hung by the chimney" }
+  ]
+}

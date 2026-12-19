@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+# Originals may contain GPS data; only the cleaned copies in public/photos are published.
+photos-source/*
+!photos-source/README.txt
+.claude/

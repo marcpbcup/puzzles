@@ -1,0 +1,16 @@
+{
+  "name": "mom-puzzles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Large-print offline puzzle app (PWA). The deployable site is the public/ folder.",
+  "scripts": {
+    "photos": "node tools/build-photos.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8080 --directory public"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
