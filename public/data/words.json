@@ -1,0 +1,20 @@
+[
+ {"text":"Lacrosse","tags":["Charlotte"],"clue":"Sport played with a stick and net"},
+ {"text":"Basketball","tags":["Charlotte","Samuel","Both"],"clue":"Sport with a hoop"},
+ {"text":"Dogs","tags":["Charlotte","Family"],"clue":"Furry best friends"},
+ {"text":"Reading","tags":["Charlotte"],"clue":"Getting lost in a book"},
+ {"text":"Crochet","tags":["Charlotte"],"clue":"Yarn craft using a hook"},
+ {"text":"Drawing","tags":["Charlotte"],"clue":"Pencil and paper art"},
+ {"text":"Crafts","tags":["Charlotte"],"clue":"Handmade projects"},
+ {"text":"Yarn","tags":["Charlotte"],"clue":"Crochet material"},
+ {"text":"Sketch","tags":["Charlotte"],"clue":"Quick drawing"},
+ {"text":"Books","tags":["Charlotte"],"clue":"Found in a library"},
+ {"text":"Baseball","tags":["Samuel"],"clue":"Pitcher, batter, home run"},
+ {"text":"Pokémon","tags":["Samuel"],"clue":"Gotta catch 'em all"},
+ {"text":"Games","tags":["Samuel"],"clue":"Video ___"},
+ {"text":"Hugging","tags":["Samuel","Family"],"clue":"Wrapping your arms around someone"},
+ {"text":"Elrod","tags":["Samuel","Family"],"clue":"Our dog"},
+ {"text":"Giraffes","tags":["Samuel"],"clue":"Tallest animal"},
+ {"text":"Hoops","tags":["Both"],"clue":"Basketball nickname"},
+ {"text":"Family","tags":["Family"],"clue":"Us"}
+]

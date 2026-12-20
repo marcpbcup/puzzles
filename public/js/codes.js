@@ -24,8 +24,9 @@ const FRIENDLY = {
 
 // ---------- clue text ----------
 
-// 0–25 a–z, 26 space, 27–36 digits, then common punctuation. 50–52 are markers.
-const CLUE_SYMBOLS = 'abcdefghijklmnopqrstuvwxyz 0123456789.,\'?!-():"&/;';
+// 0–25 a–z, 26 space, 27–36 digits, then common punctuation. 50–52 are markers (never
+// characters), then more punctuation, e.g. "_" for fill-in-the-blank clues like "Video ___".
+const CLUE_SYMBOLS = 'abcdefghijklmnopqrstuvwxyz 0123456789.,\'?!-():"&/;' + '\u0000\u0000\u0000' + '_#+*=@$%';
 const SYM_CASE = 50, SYM_ESCAPE = 51, SYM_END = 52;
 
 /** Curly quotes and long dashes become plain ones, so they pack small. */
@@ -35,6 +36,7 @@ export function normalizeClue(s) {
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/[\u2013\u2014]/g, '-')
     .replace(/\u2026/g, '...')
+    .replace(/[\u0000-\u001f]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

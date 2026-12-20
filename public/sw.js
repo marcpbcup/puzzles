@@ -31,7 +31,7 @@ const SHELL = [
   'js/words-util.js',
   'js/wordbank.js',
   'js/wordbank-screen.js',
-  'words.json',
+  'data/words.json',
   'photos/photos.json',
   'icons/icon-192.png',
   'icons/icon-512.png',

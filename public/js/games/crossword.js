@@ -62,7 +62,7 @@ export async function crosswordSetup() {
 
 async function startNew({ tag, size }) {
   const words = await loadWords();
-  const pool = withClue(wordsWithTag(words, tag)).map((w) => ({ word: w.word, clue: w.clue }));
+  const pool = withClue(wordsWithTag(words, tag)).map((w) => ({ word: w.text, clue: w.clue }));
   const seed = newSeed();
   const entries = pool.length >= 3 ? chooseEntries(seed, pool, CROSSWORD_SIZES[size], makeRng(newSeed())) : [];
   if (entries.length < 3) {

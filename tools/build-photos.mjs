@@ -6,7 +6,9 @@
 //   - public/photos/photos.json listing them
 //
 // Titles and captions you type into photos.json are kept when you re-run this.
-// Run:  npm run photos
+// Run:  npm run photos                     (originals from photos-source/)
+//       node tools/build-photos.mjs --src some/folder   (originals from another folder;
+//       the photo-upload repo's GitHub Action uses this)
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,7 +17,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(root, 'photos-source');
+const srcArg = process.argv.indexOf('--src');
+const SRC = srcArg > 0 && process.argv[srcArg + 1] ? path.resolve(process.argv[srcArg + 1]) : path.join(root, 'photos-source');
 const OUT = path.join(root, 'public', 'photos');
 const THUMBS = path.join(OUT, 'thumbs');
 const JSON_PATH = path.join(OUT, 'photos.json');
@@ -46,6 +49,10 @@ async function main() {
   const files = (await fs.readdir(SRC))
     .filter((f) => !f.startsWith('.') && EXTS.has(path.extname(f).toLowerCase()))
     .sort((a, b) => a.localeCompare(b));
+  if (!files.length) {
+    console.log(`No photos found in ${SRC}. Leaving the site's photos as they are.`);
+    return;
+  }
 
   const usedIds = new Set();
   const out = [];
@@ -87,6 +94,12 @@ async function main() {
     }
   }
 
+  if (!out.length) {
+    console.log('\nNone of the photos could be read. Leaving the site\'s photos as they are.');
+    process.exitCode = 1;
+    return;
+  }
+
   // keep the order of existing entries (so you can reorder photos.json by hand), new ones at the end
   const order = new Map(existing.map((p, i) => [p.id, i]));
   out.sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9));
@@ -97,14 +110,13 @@ async function main() {
     for (const f of await fs.readdir(dir)) {
       if (f.endsWith('.jpg') && !keep.has(f)) {
         await fs.unlink(path.join(dir, f));
-        console.log(`– removed ${path.relative(root, path.join(dir, f))} (no longer in photos-source)`);
+        console.log(`– removed ${path.relative(root, path.join(dir, f))} (its original is gone)`);
       }
     }
   }
 
   await fs.writeFile(JSON_PATH, JSON.stringify({ photos: out }, null, 2) + '\n');
   console.log(`\nWrote ${path.relative(root, JSON_PATH)} with ${out.length} photo(s).`);
-  if (!out.length) console.log('Put some photos in photos-source/ and run again.');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

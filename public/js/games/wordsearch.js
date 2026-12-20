@@ -68,7 +68,7 @@ export async function wordsearchSetup() {
 
 async function startNew({ tag, size, level }) {
   const words = await loadWords();
-  const pool = wordsWithTag(words, tag).map((w) => w.word);
+  const pool = wordsWithTag(words, tag).map((w) => w.text);
   const chosen = pickWords(makeRng(newSeed()), pool, size);
   if (chosen.length < 3) {
     showDialog({

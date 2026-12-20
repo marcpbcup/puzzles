@@ -98,7 +98,7 @@ test('every piece appears once in the tray, and neighbours share edges', () => {
 // ---------- word search ----------
 
 import { generateWordSearch, pickWords, directionsFor, lineCells, matchSelection, WORDSEARCH_SIZES, WORD_COUNTS } from '../public/js/games/wordsearch-core.js';
-import { displayForm, gridLetters } from '../public/js/words-util.js';
+import { displayForm, gridLetters, checkWord } from '../public/js/words-util.js';
 
 const BANK = ['Emma', 'Liam', 'Sophie', 'Noah', 'Grandpa', 'Biscuit', 'Whiskers', 'Lake House', 'Florida',
   'Roses', 'Tulip', 'Daisy', 'Tomato', 'Sunflower', 'Cookies', 'Apple Pie', 'Teapot', 'Snowman', 'Reindeer', 'Wreath'];
@@ -331,8 +331,8 @@ import { generateCrossword, chooseEntries, entryCells, enumeration, MAX_DIM, CRO
 import { normalizeClue } from '../public/js/codes.js';
 import { readFileSync } from 'node:fs';
 
-const STARTER = JSON.parse(readFileSync(new URL('../public/words.json', import.meta.url))).words
-  .filter((w) => w.clue).map((w) => ({ word: w.word, clue: w.clue }));
+const STARTER_FILE = JSON.parse(readFileSync(new URL('../public/data/words.json', import.meta.url)));
+const STARTER = STARTER_FILE.filter((w) => w.clue).map((w) => ({ word: w.text, clue: w.clue }));
 
 test('crossword codes round-trip words and clues, including odd characters', () => {
   const entries = [
@@ -377,7 +377,7 @@ function checkCrossword(gen, entries) {
   assert.ok(width <= MAX_DIM && height <= MAX_DIM, `grid ${width}×${height} too big`);
   const used = new Set();
   for (const e of gen.entries) {
-    assert.equal(e.letters, entries[e.index].word.toUpperCase().replace(/[^A-Z]/g, ''));
+    assert.equal(e.letters, gridLetters(entries[e.index].word));
     // the word reads correctly in the grid
     const cells = entryCells(e);
     assert.equal(cells.map(([r, c]) => grid[r][c]).join(''), e.letters);
@@ -439,4 +439,77 @@ test('crosswords follow the rules and use every chosen word', () => {
 test('crossword clue lengths', () => {
   assert.equal(enumeration('Emma'), '(4 letters)');
   assert.equal(enumeration('Lake House'), '(2 words: 4, 5)');
+});
+
+
+test('fill-in-the-blank clues stay short in codes', () => {
+  const blank = encodeCode({ game: 'crossword', seed: 1, entries: [{ word: 'GAMES', clue: 'Video ___' }, { word: 'YARN', clue: 'x' }, { word: 'DOGS', clue: 'y' }] });
+  assert.deepEqual(decodeCode(blank).entries[0].clue, 'Video ___');
+  assert.ok(blank.length < 40, `code with underscores too long: ${blank.length}`);
+});
+
+// ---------- word bank ----------
+
+import { cleanEntry, syncStarter, parseImport, mergeInto, allTags, wordsWithTag } from '../public/js/wordbank.js';
+
+test('starter word list is valid', () => {
+  const starter = STARTER_FILE.map(cleanEntry);
+  assert.equal(starter.length, STARTER_FILE.length);
+  for (const w of starter) {
+    assert.equal(checkWord(w.text), '', w.text);
+    assert.ok(w.clue, `${w.text} has no clue`);
+    assert.ok(w.tags.length, `${w.text} has no group`);
+  }
+  assert.equal(new Set(starter.map((w) => gridLetters(w.text))).size, starter.length, 'duplicate words');
+  assert.deepEqual(allTags(starter), ['Both', 'Charlotte', 'Family', 'Samuel']);
+  assert.equal(wordsWithTag(starter, 'samuel').length, 7);
+});
+
+test('nice form is kept for display; grids use plain capitals', () => {
+  assert.equal(cleanEntry({ text: '  Pokémon ', tags: ['Samuel'] }).text, 'Pokémon');
+  assert.equal(displayForm('Pokémon'), 'POKEMON');
+  assert.equal(gridLetters('Lake House'), 'LAKEHOUSE');
+  assert.match(checkWord('R2D2'), /letters/);
+});
+
+test('old word entries (word + tag) become text + tags', () => {
+  assert.deepEqual(cleanEntry({ word: 'Emma', tag: 'Family', clue: 'x' }), { text: 'Emma', tags: ['Family'], clue: 'x' });
+  assert.deepEqual(cleanEntry({ text: 'Dogs', tags: ['Family', 'family', ' Both '] }).tags, ['Family', 'Both']);
+});
+
+test('a new starter list replaces the old placeholder words but keeps added ones', () => {
+  const starter = STARTER_FILE.map(cleanEntry);
+  const legacyDevice = [
+    cleanEntry({ word: 'Emma', tag: 'Family', clue: 'Granddaughter who loves horses' }),
+    cleanEntry({ word: 'Lake House', tag: 'Places', clue: 'Summer weekends' }),
+    cleanEntry({ word: 'Aunt Rosie', tag: 'Family', clue: 'Added by Mom' }),
+  ];
+  const out = syncStarter(legacyDevice, null, starter);
+  const texts = out.map((w) => w.text);
+  assert.ok(!texts.includes('Emma') && !texts.includes('Lake House'));
+  assert.ok(texts.includes('Aunt Rosie'));
+  assert.ok(texts.includes('Pokémon'));
+  assert.equal(out.length, starter.length + 1);
+});
+
+test('a changed starter list updates unedited starter words and keeps edits', () => {
+  const v1 = [cleanEntry({ text: 'Yarn', tags: ['Charlotte'], clue: 'Crochet material' }), cleanEntry({ text: 'Books', tags: ['Charlotte'], clue: 'Found in a library' })];
+  const v2 = [cleanEntry({ text: 'Yarn', tags: ['Charlotte'], clue: 'Ball of wool' }), cleanEntry({ text: 'Hoops', tags: ['Both'], clue: 'Basketball nickname' })];
+  // on this device someone edited "Books" and added "Tea"
+  const device = [v1[0], cleanEntry({ text: 'Books', tags: ['Charlotte'], clue: 'Her favourite thing' }), cleanEntry({ text: 'Tea', tags: [], clue: '' })];
+  const out = syncStarter(device, v1, v2);
+  assert.deepEqual(out.map((w) => `${w.text}:${w.clue}`).sort(), ['Books:Her favourite thing', 'Hoops:Basketball nickname', 'Tea:', 'Yarn:Ball of wool']);
+});
+
+test('importing accepts old and new files, and merging adds groups', () => {
+  const old = parseImport(JSON.stringify({ app: 'puzzles-for-mom', version: 1, words: [{ word: 'Dogs', tag: 'Pets', clue: '' }] }));
+  assert.deepEqual(old, [{ text: 'Dogs', tags: ['Pets'], clue: '' }]);
+  const plain = parseImport(JSON.stringify(['Hoops', '12', 'ab']));
+  assert.deepEqual(plain.map((w) => w.text), ['Hoops']);
+  assert.throws(() => parseImport('not json'), /isn’t a word list/);
+  const list = [cleanEntry({ text: 'Dogs', tags: ['Family'], clue: 'Furry best friends' })];
+  const added = mergeInto(list, [...old, { text: 'Cats', tags: [] }]);
+  assert.equal(added, 1);
+  assert.deepEqual(list[0].tags, ['Family', 'Pets']);
+  assert.equal(list[0].clue, 'Furry best friends');
 });
