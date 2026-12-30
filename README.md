@@ -65,7 +65,7 @@ Original photos live in a separate **private** repository, **marcpbcup/puzzles-p
 2. Pick photos. **The file name becomes the title** in the app (`Elrod at the beach.jpg` → "Elrod at the beach").
 3. Tap **Commit changes**.
 
-A GitHub Action in that repository then shrinks each photo to 1600 px, **removes all metadata including GPS location**, makes thumbnails, and pushes only the cleaned copies to this repository's `public/photos/`. The site republishes itself, so photos appear in about 2–3 minutes. Deleting a photo there removes it from the app. The originals never reach this public repository.
+A GitHub Action in that repository then shrinks each photo to 1600 px, **removes all metadata including GPS location**, makes thumbnails, and pushes only the cleaned copies to this repository's `public/photos/`. The site republishes itself, so photos appear in about 2–3 minutes. **Photos delete themselves 30 days after upload:** once a day the Action deletes older originals from puzzles-photos and their copies here. Uploading a photo again starts a new 30 days, and deleting one sooner removes it straight away. Old copies stay in this public repository's git history. The originals never reach this public repository.
 
 Setup: the Action publishes with an SSH deploy key. Its public half is under this repository's Settings → Deploy keys ("Photo uploader", write access), and its private half is the `SITE_DEPLOY_KEY` secret in puzzles-photos. It doesn't expire. Invite family members under puzzles-photos → Settings → Collaborators. The three sample photos disappear the first time real photos are uploaded.
 

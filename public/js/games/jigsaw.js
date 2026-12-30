@@ -102,7 +102,7 @@ export async function playJigsaw(puzzle, code) {
       h('h2', {}, puzzle.photo.own ? 'This photo is only on this device' : 'Photo not found'),
       h('p', {}, puzzle.photo.own
         ? 'This puzzle uses a photo someone added on their own phone or tablet, so it isn’t here. Ask them to pick one of the family photos instead, or add the photo yourself with “Use my own photo”.'
-        : 'This puzzle uses a family photo this app doesn’t have yet. The app may need updating — try closing and reopening it.'),
+        : 'This puzzle uses a family photo that isn’t here. Family photos are taken down 30 days after they’re added, so it may have expired. If it was added recently, try closing and reopening the app.'),
       h('button', { class: 'btn btn-primary btn-wide', onclick: jigsawGallery }, 'Choose a photo'),
     ), { title: 'Jigsaw Puzzle' });
     return;

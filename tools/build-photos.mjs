@@ -9,6 +9,8 @@
 // Run:  npm run photos                     (originals from photos-source/)
 //       node tools/build-photos.mjs --src some/folder   (originals from another folder;
 //       the photo-upload repo's GitHub Action uses this)
+//       add --allow-empty to clear the site's photos when the folder is empty
+//       (the Action uses it, so the last photo really goes when it expires)
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,6 +20,7 @@ import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcArg = process.argv.indexOf('--src');
+const ALLOW_EMPTY = process.argv.includes('--allow-empty');
 const SRC = srcArg > 0 && process.argv[srcArg + 1] ? path.resolve(process.argv[srcArg + 1]) : path.join(root, 'photos-source');
 const OUT = path.join(root, 'public', 'photos');
 const THUMBS = path.join(OUT, 'thumbs');
@@ -49,7 +52,7 @@ async function main() {
   const files = (await fs.readdir(SRC))
     .filter((f) => !f.startsWith('.') && EXTS.has(path.extname(f).toLowerCase()))
     .sort((a, b) => a.localeCompare(b));
-  if (!files.length) {
+  if (!files.length && !ALLOW_EMPTY) {
     console.log(`No photos found in ${SRC}. Leaving the site's photos as they are.`);
     return;
   }
@@ -94,7 +97,7 @@ async function main() {
     }
   }
 
-  if (!out.length) {
+  if (!out.length && files.length) {
     console.log('\nNone of the photos could be read. Leaving the site\'s photos as they are.');
     process.exitCode = 1;
     return;
