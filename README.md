@@ -67,7 +67,7 @@ Original photos live in a separate **private** repository, **marcpbcup/puzzles-p
 
 A GitHub Action in that repository then shrinks each photo to 1600 px, **removes all metadata including GPS location**, makes thumbnails, and pushes only the cleaned copies to this repository's `public/photos/`. The site republishes itself, so photos appear in about 2–3 minutes. Deleting a photo there removes it from the app. The originals never reach this public repository.
 
-Setup (once): the Action needs a secret named `SITE_REPO_TOKEN` in puzzles-photos. It's a fine-grained token that can write to marcpbcup/puzzles (Contents: Read and write). Invite family members under puzzles-photos → Settings → Collaborators. The three sample photos disappear the first time real photos are uploaded.
+Setup: the Action publishes with an SSH deploy key. Its public half is under this repository's Settings → Deploy keys ("Photo uploader", write access), and its private half is the `SITE_DEPLOY_KEY` secret in puzzles-photos. It doesn't expire. Invite family members under puzzles-photos → Settings → Collaborators. The three sample photos disappear the first time real photos are uploaded.
 
 After the uploader has run, pull before you change anything here (`git pull`), because it commits to this repository.
 
