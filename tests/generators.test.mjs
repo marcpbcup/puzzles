@@ -461,7 +461,7 @@ test('starter word list is valid', () => {
     assert.ok(w.tags.length, `${w.text} has no group`);
   }
   assert.equal(new Set(starter.map((w) => gridLetters(w.text))).size, starter.length, 'duplicate words');
-  assert.deepEqual(allTags(starter), ['Both', 'Charlotte', 'Family', 'Samuel']);
+  assert.deepEqual(allTags(starter), ['Both', 'Charlotte', 'Family', 'New Year', 'Samuel']);
   assert.equal(wordsWithTag(starter, 'samuel').length, 7);
 });
 
@@ -512,4 +512,24 @@ test('importing accepts old and new files, and merging adds groups', () => {
   assert.equal(added, 1);
   assert.deepEqual(list[0].tags, ['Family', 'Pets']);
   assert.equal(list[0].clue, 'Furry best friends');
+});
+
+test('New Year words make every size of crossword and word search', () => {
+  const ny = wordsWithTag(STARTER_FILE.map(cleanEntry), 'New Year');
+  assert.equal(ny.length, 20);
+  const pool = ny.map((w) => ({ word: w.text, clue: w.clue }));
+  for (const [size, count] of Object.entries(CROSSWORD_SIZES)) {
+    for (let seed = 1; seed <= 40; seed++) {
+      const entries = chooseEntries(seed, pool, count, makeRng(seed + 1));
+      assert.ok(entries.length >= Math.min(count, 5), `crossword ${size} seed ${seed}: only ${entries.length} words`);
+      checkCrossword(generateCrossword({ seed, entries }), entries);
+    }
+  }
+  for (const [n, count] of Object.entries(WORD_COUNTS)) {
+    for (let seed = 1; seed <= 40; seed++) {
+      const words = pickWords(makeRng(seed), ny.map((w) => w.text), Number(n));
+      const gen = generateWordSearch({ seed, size: Number(n), diagonal: true, backwards: true, words });
+      assert.ok(gen.placements.length >= Math.min(count, 5), `word search ${n} seed ${seed}: only ${gen.placements.length} words`);
+    }
+  }
 });
